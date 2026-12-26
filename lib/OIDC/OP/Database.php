@@ -29,6 +29,9 @@ use SPID_CIE_OIDC_PHP\Core\Util;
 /**
  *  Provides functions to saves and retrieves data from a SQLite storage database for OP
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class Database
 {
     /**
@@ -158,6 +161,14 @@ class Database
             array(":req_id" => $req_id)
         );
 
+        if (!isset($result[0])) {
+            return array(
+                "client_id"     => null,
+                "redirect_uri"  => null,
+                "state"         => null,
+                "nonce"         => null,
+            );
+        }
         return array(
             "client_id"     => $result[0]['client_id'],
             "redirect_uri"  => $result[0]['redirect_uri'],
@@ -419,7 +430,7 @@ class Database
             "SELECT userinfo FROM token WHERE access_token=:access_token",
             array(":access_token" => $access_token)
         );
-        return json_decode($userinfo[0]['userinfo']);
+        return isset($userinfo[0]['userinfo']) ? json_decode($userinfo[0]['userinfo']) : null;
     }
 
     /**

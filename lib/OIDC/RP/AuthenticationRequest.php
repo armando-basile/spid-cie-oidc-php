@@ -33,6 +33,9 @@ use SPID_CIE_OIDC_PHP\Core\Util;
  *  [Linee Guida OpenID Connect in SPID](https://www.agid.gov.it/sites/default/files/repository_files/linee_guida_openid_connect_in_spid.pdf)
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class AuthenticationRequest
 {
     /**
@@ -65,7 +68,7 @@ class AuthenticationRequest
     {
         $client_id = $this->config['client_id'];
         $redirect_uri = Util::stringEndsWith($client_id, '/') ? $client_id : $client_id . '/';
-        if ($this->config['service_name'] != '') {
+        if (($this->config['service_name'] ?? '') != '') {
             $redirect_uri .= $this->config['service_name'] . '/';
         }
         $redirect_uri .= 'oidc/rp/redirect';

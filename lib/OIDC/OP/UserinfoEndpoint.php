@@ -30,6 +30,9 @@ use SPID_CIE_OIDC_PHP\OIDC\OP\Database;
  *  Userinfo Endpoint
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class UserinfoEndpoint
 {
     /**
@@ -60,7 +63,7 @@ class UserinfoEndpoint
             }
             $this->database->log("UserinfoEndpoint", "USERINFO", "Bearer: " . $bearer);
             $userinfo = (array) $this->database->getUserinfo($bearer);
-            $userinfo['sub'] = $userinfo['fiscalNumber'];
+            $userinfo['sub'] = $userinfo['fiscalNumber'] ?? null; // (porting 8.3) il claim può mancare
             $this->database->log("UserinfoEndpoint", "USERINFO", $userinfo);
 
             header('Content-Type: application/json; charset=utf-8');

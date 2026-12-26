@@ -27,31 +27,20 @@
         }
     },
     "require": {
-        "php": "~7.4.1",
+        "php": ">=8.3",
         "ext-mbstring": "*",
         "ext-gmp": "*",
         "lib-openssl": ">=1.1.1",
-        "symfony/filesystem": "^5.2.6",
+        "symfony/filesystem": "^6.4|^7.0",
         "italia/spid-sp-access-button": "^1.0.0",
         "bcosca/fatfree": "^3.7",
         "guzzlehttp/guzzle": "^7.0",
-        "web-token/jwt-core": "^2.2.11",
-        "web-token/jwt-key-mgmt": "^2.2.11",
-        "web-token/jwt-signature": "^2.2.11",
-        "web-token/jwt-signature-algorithm-rsa": "^2.2.11",
-        "web-token/jwt-signature-algorithm-hmac": "^2.2.11",     
-        "web-token/jwt-signature-algorithm-ecdsa": "^2.2.11",
-        "web-token/jwt-encryption": "^2.2.11", 
-        "web-token/jwt-encryption-algorithm-aeskw": "^2.2.11",
-        "web-token/jwt-encryption-algorithm-aesgcmkw": "^2.2.11",
-        "web-token/jwt-encryption-algorithm-rsa": "^2.2.11",
-        "web-token/jwt-encryption-algorithm-pbes2": "^2.2.11",
-        "web-token/jwt-encryption-algorithm-aesgcm": "^2.2.11",
-        "web-token/jwt-encryption-algorithm-aescbc": "^2.2.11"
+        "web-token/jwt-library": "^4.4",
+        "spomky-labs/aes-key-wrap": "^7.0"
     },
     "require-dev": {
         "squizlabs/php_codesniffer": "3.*",
-        "phpunit/phpunit": "^9.5",
+        "phpunit/phpunit": "^10.5",
         "rregeer/phpunit-coverage-check": "*"
     },
     "autoload": {

@@ -36,6 +36,9 @@ use GuzzleHttp\Client;
  *  [OpenID Connect Federation Entity Statement](https://openid.net/specs/openid-connect-federation-1_0.html#rfc.section.3.1)
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class TrustChain
 {
     /**

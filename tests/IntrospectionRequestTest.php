@@ -26,7 +26,8 @@ class IntrospectionRequestTest extends TestCase
         $config['cert_public'] = 'cert_sample/rp.crt';
 
         $request = new IntrospectionRequest($config);
-        $introspection_endpoint = "http://127.0.0.1";
+        // (porting) base URL configurabile per il server di prova (scripts/run-tests.sh)
+        $introspection_endpoint = getenv("SPID_CIE_OIDC_TEST_BASEURL") ?: "http://127.0.0.1";
         $token = "TOKEN";
 
         try {

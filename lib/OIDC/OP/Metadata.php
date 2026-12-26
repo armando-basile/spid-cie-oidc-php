@@ -33,6 +33,9 @@ use SPID_CIE_OIDC_PHP\Core\JWT;
  *  [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html)
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class Metadata
 {
     /**

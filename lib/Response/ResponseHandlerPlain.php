@@ -29,6 +29,9 @@ namespace SPID_CIE_OIDC_PHP\Response;
  *
  *  send plain data as POST HTTP request to redirect_uri
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class ResponseHandlerPlain extends ResponseHandler
 {
     /**

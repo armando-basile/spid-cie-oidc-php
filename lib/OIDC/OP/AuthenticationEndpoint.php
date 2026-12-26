@@ -30,6 +30,9 @@ use SPID_CIE_OIDC_PHP\OIDC\OP\Database;
  *  Authentication Endpoint
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class AuthenticationEndpoint
 {
     /**
@@ -119,10 +122,11 @@ class AuthenticationEndpoint
      */
     public function callback()
     {
+        $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
         if (
-            isset($_POST) && (
-            $_SERVER['HTTP_ORIGIN'] == 'https://' . $_SERVER['HTTP_HOST']
-            || $_SERVER['HTTP_ORIGIN'] == 'http://' . $_SERVER['HTTP_HOST']
+            isset($_POST['state']) && (
+            $origin == 'https://' . ($_SERVER['HTTP_HOST'] ?? '')
+            || $origin == 'http://' . ($_SERVER['HTTP_HOST'] ?? '')
             )
         ) {
             $req_id         = base64_decode($_POST['state']);

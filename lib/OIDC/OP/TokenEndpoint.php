@@ -39,6 +39,9 @@ const DEFAULT_TOKEN_EXPIRATION_TIME = 1200;
  *  Token Endpoint
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class TokenEndpoint
 {
     /**
@@ -164,7 +167,7 @@ class TokenEndpoint
         $credential = false;
         $authHeader = $this->getAuthorizationHeader();
         $this->database->log("TokenEndpoint", "TOKEN BASIC AUTH", $authHeader);
-        if (substr($authHeader, 0, 5) == 'Basic') {
+        if ($authHeader !== null && $authHeader !== false && substr($authHeader, 0, 5) == 'Basic') {
             $creds = base64_decode(substr($authHeader, 6));
             $creds_array = explode(":", $creds);
             $credential = array(

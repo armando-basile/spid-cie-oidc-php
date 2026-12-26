@@ -30,6 +30,9 @@ use SPID_CIE_OIDC_PHP\OIDC\OP\Database;
  *  Session End Endpoint
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class SessionEndEndpoint
 {
     /**
@@ -106,7 +109,7 @@ class SessionEndEndpoint
             // @codeCoverageIgnoreEnd
         }
 
-        $logout_url .= 'oidc/rp/' . $request['client_id'] . '/logout?post_logout_redirect_uri=' . $post_logout_redirect_uri;
+        $logout_url .= 'oidc/rp/' . ($request['client_id'] ?? '') . '/logout?post_logout_redirect_uri=' . $post_logout_redirect_uri;
 
         // @codeCoverageIgnoreStart
         header('Location: ' . $logout_url);

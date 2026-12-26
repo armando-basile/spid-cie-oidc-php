@@ -31,6 +31,9 @@ use SPID_CIE_OIDC_PHP\OIDC\OP\Database;
  *  Certs Endpoint
  *
  */
+    // PHP 8.3 (porting): le proprietà della classe nascono dinamicamente dai
+    // costruttori dell'upstream; la dichiarazione esplicita è un passo successivo
+    #[\AllowDynamicProperties]
 class CertsEndpoint
 {
     public $name = "Certs Endpoint";

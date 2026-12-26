@@ -26,7 +26,8 @@ class TokenRequestTest extends TestCase
         $config['cert_public'] = 'cert_sample/rp.crt';
 
         $request = new TokenRequest($config);
-        $token_endpoint = "http://127.0.0.1";
+        // (porting) base URL configurabile per il server di prova (scripts/run-tests.sh)
+        $token_endpoint = getenv("SPID_CIE_OIDC_TEST_BASEURL") ?: "http://127.0.0.1";
         $token = "TOKEN";
         $auth_code = "CODE";
         $code_verifier = "VERIFIER";

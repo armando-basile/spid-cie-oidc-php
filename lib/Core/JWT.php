@@ -38,8 +38,6 @@ use Jose\Component\Encryption\JWEDecrypter;
 use Jose\Component\Encryption\JWELoader;
 use Jose\Component\Encryption\Serializer\JWESerializerManager;
 use Jose\Component\Encryption\Serializer\CompactSerializer as JWESerializer;
-use Jose\Component\Encryption\Compression\CompressionMethodManager;
-use Jose\Component\Encryption\Compression\Deflate;
 // Signature Algorithms - HMAC with SHA-2 Functions
 use Jose\Component\Signature\Algorithm\HS256;
 use Jose\Component\Signature\Algorithm\HS384;
@@ -262,16 +260,11 @@ class JWT
         // The content encryption algorithm manager with the A256CBC-HS256 algorithm.
         $contentEncryptionAlgorithmManager = self::getContentEncAlgManager();
 
-        // The compression method manager with the DEF (Deflate) method.
-        $compressionMethodManager = new CompressionMethodManager([
-           new Deflate(),
-        ]);
-
+        // web-token 4: la compressione JWE (DEF) è stata rimossa dalla libreria
         // We instantiate our JWE Builder.
         $jweBuilder = new JWEBuilder(
             $keyEncryptionAlgorithmManager,
-            $contentEncryptionAlgorithmManager,
-            $compressionMethodManager
+            $contentEncryptionAlgorithmManager
         );
 
         $jwe = $jweBuilder
@@ -306,14 +299,9 @@ class JWT
         $keyEncryptionAlgorithmManager = JWT::getKeyEncAlgManager();
         $contentEncryptionAlgorithmManager = JWT::getContentEncAlgManager();
 
-        $compressionMethodManager = new CompressionMethodManager([
-            new Deflate(),
-        ]);
-
         $jweDecrypter = new JWEDecrypter(
             $keyEncryptionAlgorithmManager,
-            $contentEncryptionAlgorithmManager,
-            $compressionMethodManager
+            $contentEncryptionAlgorithmManager
         );
 
         $serializerManager = new JWESerializerManager([
