@@ -331,8 +331,7 @@ class JWT
      */
     private static function getSigAlgClassMap()
     {
-        $algMap = json_decode(file_get_contents(__DIR__ . '/../../config/alg-sig.json'));
-        return $algMap;
+        return self::loadAlgClassMap('alg-sig.json');
     }
 
     /**
@@ -343,8 +342,7 @@ class JWT
      */
     private static function getKeyEncAlgClassMap()
     {
-        $algMap = json_decode(file_get_contents(__DIR__ . '/../../config/alg-key-enc.json'));
-        return $algMap;
+        return self::loadAlgClassMap('alg-key-enc.json');
     }
 
     /**
@@ -355,8 +353,18 @@ class JWT
      */
     private static function getContentEncAlgClassMap()
     {
-        $algMap = json_decode(file_get_contents(__DIR__ . '/../../config/alg-content-enc.json'));
-        return $algMap;
+        return self::loadAlgClassMap('alg-content-enc.json');
+    }
+
+    private static function loadAlgClassMap(string $file): object
+    {
+        $base = dirname(__DIR__, 2);
+        $config = $base . '/config/' . $file;
+        if (!is_file($config)) {
+            $config = $base . '/config_sample/' . $file;
+        }
+
+        return json_decode(file_get_contents($config), false, 32, JSON_THROW_ON_ERROR);
     }
 
     /**
